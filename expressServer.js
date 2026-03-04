@@ -55,21 +55,23 @@ class ExpressServer {
 
 		// Register custom keyword 'realisticTemperature'
 		ajv.addKeyword({
-			keyword: 'realisticTemperature',
-			type: 'number',
-			schemaType: 'boolean',
+			keyword: "realisticTemperature",
+			type: "number",
+			schemaType: "boolean",
 			validate: function validate(schema, data) {
 				if (!schema) return true; // keyword not active
 				if (data < -90 || data > 60) {
-					validate.errors = [{
-						keyword: 'realisticTemperature',
-						message: 'must be between -90 and 60',
-						params: { min: -90, max: 60 }
-					}];
+					validate.errors = [
+						{
+							keyword: "realisticTemperature",
+							message: "must be between -90 and 60",
+							params: { min: -90, max: 60 },
+						},
+					];
 					return false;
 				}
 				return true;
-			}
+			},
 		});
 
 		// Apply custom keyword to temperature property
