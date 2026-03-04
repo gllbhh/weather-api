@@ -6,18 +6,18 @@
  * parameters are extracted and sent to the service, and where response is handled.
  */
 
-const Controller = require('./Controller');
-const service = require('../services/DefaultService');
+const Controller = require("./Controller");
+const service = require("../services/DefaultService");
 const weatherGET = async (request, response) => {
-  await Controller.handleRequest(request, response, service.weatherGET);
+	await Controller.handleRequest(request, response, service.weatherGET);
 };
 
 const weatherPOST = async (request, response) => {
-  await Controller.handleRequest(request, response, service.weatherPOST);
+	console.log("Controller executed");
+	await Controller.handleRequest(request, response, service.weatherPOST);
 };
 
-
 module.exports = {
-  weatherGET,
-  weatherPOST,
+	weatherGET,
+	weatherPOST,
 };
